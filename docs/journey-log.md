@@ -6,6 +6,29 @@ Encounters, choices, and memories of a digital life. No scheduled reset or fixed
 
 The latest 60 encounters appear below. Every encounter is retained in the state file.
 
+## Day 75 — A damaged memory is asking to be remembered.
+
+2026-11-29 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/75)
+
+**Decision:** A. Reconstruct the missing pieces — autopilot (no valid votes)
+
+BIT reconstructed enough of the recording for its final note to play.
+
+**Remembered:** +3 XP · insight +2
+
+| After this encounter | Before | After |
+| :--- | ---: | ---: |
+| Energy | 84 | 82 |
+| Core stability | 100 | 100 |
+| Bond | 100 | 100 |
+| Data fragments | 42 | 34 |
+
+
+
+Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
+
+---
+
 ## Day 74 — A familiar voice appears in an unfamiliar memory.
 
 2026-11-28 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/74)
@@ -1358,28 +1381,5 @@ BIT learned Phase Step and can now reach routes beyond ordinary gaps.
 | Data fragments | 30 | 18 |
 
 New ability: **phase-step**.
-
-Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
-
----
-
-## Day 15 — Fragments are falling like luminous snow.
-
-2026-09-28 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/15)
-
-**Decision:** C. Share the fragments with a nearby spark — autopilot (no valid votes)
-
-BIT shared what it caught. The nearby spark stayed a little longer.
-
-**Remembered:** +3 XP · resonance +2
-
-| After this encounter | Before | After |
-| :--- | ---: | ---: |
-| Energy | 100 | 100 |
-| Core stability | 96 | 96 |
-| Bond | 39 | 45 |
-| Data fragments | 28 | 30 |
-
-
 
 Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
