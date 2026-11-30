@@ -6,6 +6,29 @@ Encounters, choices, and memories of a digital life. No scheduled reset or fixed
 
 The latest 60 encounters appear below. Every encounter is retained in the state file.
 
+## Day 76 — For once, the static is quiet.
+
+2026-11-30 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/76)
+
+**Decision:** A. Practice holding a steady pulse — autopilot (no valid votes)
+
+BIT practiced a steady pulse and found it easier to hold its core together.
+
+**Remembered:** +3 XP · resolve +2
+
+| After this encounter | Before | After |
+| :--- | ---: | ---: |
+| Energy | 82 | 96 |
+| Core stability | 100 | 100 |
+| Bond | 100 | 100 |
+| Data fragments | 34 | 34 |
+
+
+
+Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
+
+---
+
 ## Day 75 — A damaged memory is asking to be remembered.
 
 2026-11-29 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/75)
@@ -1358,28 +1381,5 @@ BIT crossed the unstable sector and recovered data from the far side, but its co
 | Data fragments | 18 | 32 |
 
 
-
-Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
-
----
-
-## Day 16 — The fragments can become something more.
-
-2026-09-29 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/16)
-
-**Decision:** B. Learn Phase Step, a way across gaps — autopilot (no valid votes)
-
-BIT learned Phase Step and can now reach routes beyond ordinary gaps.
-
-**Remembered:** +5 XP · exploration +2
-
-| After this encounter | Before | After |
-| :--- | ---: | ---: |
-| Energy | 100 | 100 |
-| Core stability | 96 | 96 |
-| Bond | 45 | 45 |
-| Data fragments | 30 | 18 |
-
-New ability: **phase-step**.
 
 Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.

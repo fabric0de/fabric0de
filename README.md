@@ -14,17 +14,17 @@ A digital life shaped by your choices.
 
 <img src="./assets/creature/growth-8-7d033cab2773.png" width="144" height="144" alt="BIT, an evolving digital life">
 
-**BIT** · ever-evolving · **curious** · `DAY 076`
+**BIT** · ever-evolving · **curious** · `DAY 077`
 
-Growth **9** · **233 XP** · next growth at **240 XP** · drawn to **resolve**
+Growth **9** · **236 XP** · next growth at **240 XP** · drawn to **resolve**
 
 <sub>A new appearance is pending.</sub>
 
-> No great discovery today. I think I like being here.
+> The ground ends here. Apparently the possibilities do not.
 
-Today — **For once, the static is quiet.**
+Today — **A stream of light runs above the broken ground.**
 
-[Read the encounter & vote →](https://github.com/fabric0de/fabric0de/issues/76)
+[Read the encounter & vote →](https://github.com/fabric0de/fabric0de/issues/77)
 
 <sub>Daily at 08:00 UTC</sub>
 
