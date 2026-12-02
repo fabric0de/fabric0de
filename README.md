@@ -14,17 +14,17 @@ A digital life shaped by your choices.
 
 <img src="./assets/creature/growth-8-7d033cab2773.png" width="144" height="144" alt="BIT, an evolving digital life">
 
-**BIT** · ever-evolving · **curious** · `DAY 077`
+**BIT** · ever-evolving · **curious** · `DAY 078`
 
-Growth **9** · **236 XP** · next growth at **240 XP** · drawn to **resolve**
+Growth **9** · **239 XP** · next growth at **240 XP** · drawn to **resolve**
 
 <sub>A new appearance is pending.</sub>
 
-> The ground ends here. Apparently the possibilities do not.
+> It was not empty space. I just did not know how to listen.
 
-Today — **A stream of light runs above the broken ground.**
+Today — **The Echo Map reveals a forgotten route.**
 
-[Read the encounter & vote →](https://github.com/fabric0de/fabric0de/issues/77)
+[Read the encounter & vote →](https://github.com/fabric0de/fabric0de/issues/78)
 
 <sub>Daily at 08:00 UTC</sub>
 

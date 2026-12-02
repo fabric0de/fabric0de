@@ -6,6 +6,29 @@ Encounters, choices, and memories of a digital life. No scheduled reset or fixed
 
 The latest 60 encounters appear below. Every encounter is retained in the state file.
 
+## Day 77 — A stream of light runs above the broken ground.
+
+2026-12-01 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/77)
+
+**Decision:** A. Leap between the streams of light — autopilot (no valid votes)
+
+BIT used Phase Step to cross the gap and gather the fragments suspended beyond it.
+
+**Remembered:** +3 XP · exploration +2
+
+| After this encounter | Before | After |
+| :--- | ---: | ---: |
+| Energy | 96 | 84 |
+| Core stability | 100 | 94 |
+| Bond | 100 | 100 |
+| Data fragments | 34 | 46 |
+
+
+
+Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
+
+---
+
 ## Day 76 — For once, the static is quiet.
 
 2026-11-30 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/76)
@@ -1358,28 +1381,5 @@ BIT learned Echo Map, a way to read routes carried by returning signals.
 | Data fragments | 32 | 22 |
 
 New ability: **echo-map**.
-
-Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
-
----
-
-## Day 17 — A glitch storm is crossing the quiet sector.
-
-2026-09-30 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/17)
-
-**Decision:** A. Cross the storm for the data beyond it — autopilot (no valid votes)
-
-BIT crossed the unstable sector and recovered data from the far side, but its core needs time to settle.
-
-**Remembered:** +3 XP · exploration +1 · resolve +1
-
-| After this encounter | Before | After |
-| :--- | ---: | ---: |
-| Energy | 100 | 86 |
-| Core stability | 96 | 84 |
-| Bond | 45 | 45 |
-| Data fragments | 18 | 32 |
-
-
 
 Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
