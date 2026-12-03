@@ -1,10 +1,10 @@
 {
   "version": 2,
   "world": {
-    "energy": 84,
+    "energy": 76,
     "stability": 94,
     "bond": 100,
-    "fragments": 46,
+    "fragments": 56,
     "abilities": [
       "memory-thread",
       "aegis",
@@ -3764,14 +3764,64 @@
       "metrics": {
         "status": "curious"
       }
+    },
+    {
+      "day": 78,
+      "incidentId": "hidden-route",
+      "title": "The Echo Map reveals a forgotten route.",
+      "resolvedAt": "2026-12-02T08:00:00.000Z",
+      "issueNumber": 78,
+      "decision": {
+        "choice": "A",
+        "reason": "autopilot",
+        "counts": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "voters": 0
+      },
+      "choiceTitle": "Explore the forgotten route",
+      "explanation": "BIT followed its Echo Map and recovered fragments from the forgotten route.",
+      "learning": {
+        "exploration": 2
+      },
+      "experience": 3,
+      "before": {
+        "energy": 84,
+        "stability": 94,
+        "bond": 100,
+        "fragments": 46,
+        "abilities": [
+          "memory-thread",
+          "aegis",
+          "phase-step",
+          "echo-map"
+        ]
+      },
+      "after": {
+        "energy": 76,
+        "stability": 94,
+        "bond": 100,
+        "fragments": 56,
+        "abilities": [
+          "memory-thread",
+          "aegis",
+          "phase-step",
+          "echo-map"
+        ]
+      },
+      "metrics": {
+        "status": "curious"
+      }
     }
   ],
   "round": {
-    "day": 78,
-    "incidentId": "hidden-route",
-    "openedAt": "2026-12-02T05:21:12.795Z",
-    "closesAt": "2026-12-02T08:00:00.000Z",
-    "issueNumber": 78,
-    "quip": "It was not empty space. I just did not know how to listen."
+    "day": 79,
+    "incidentId": "lost-memory",
+    "openedAt": "2026-12-03T09:46:37.630Z",
+    "closesAt": "2026-12-04T08:00:00.000Z",
+    "issueNumber": 79,
+    "quip": "I do not know whose memory this is. It sounds lonely."
   }
 }

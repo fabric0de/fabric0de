@@ -14,17 +14,17 @@ A digital life shaped by your choices.
 
 <img src="./assets/creature/growth-8-7d033cab2773.png" width="144" height="144" alt="BIT, an evolving digital life">
 
-**BIT** · ever-evolving · **curious** · `DAY 078`
+**BIT** · ever-evolving · **curious** · `DAY 079`
 
-Growth **9** · **239 XP** · next growth at **240 XP** · drawn to **resolve**
+Growth **10** · **242 XP** · next growth at **264 XP** · drawn to **resolve**
 
 <sub>A new appearance is pending.</sub>
 
-> It was not empty space. I just did not know how to listen.
+> I do not know whose memory this is. It sounds lonely.
 
-Today — **The Echo Map reveals a forgotten route.**
+Today — **A damaged memory is asking to be remembered.**
 
-[Read the encounter & vote →](https://github.com/fabric0de/fabric0de/issues/78)
+[Read the encounter & vote →](https://github.com/fabric0de/fabric0de/issues/79)
 
 <sub>Daily at 08:00 UTC</sub>
 

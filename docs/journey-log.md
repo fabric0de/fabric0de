@@ -6,6 +6,29 @@ Encounters, choices, and memories of a digital life. No scheduled reset or fixed
 
 The latest 60 encounters appear below. Every encounter is retained in the state file.
 
+## Day 78 — The Echo Map reveals a forgotten route.
+
+2026-12-02 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/78)
+
+**Decision:** A. Explore the forgotten route — autopilot (no valid votes)
+
+BIT followed its Echo Map and recovered fragments from the forgotten route.
+
+**Remembered:** +3 XP · exploration +2
+
+| After this encounter | Before | After |
+| :--- | ---: | ---: |
+| Energy | 84 | 76 |
+| Core stability | 94 | 94 |
+| Bond | 100 | 100 |
+| Data fragments | 46 | 56 |
+
+
+
+Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
+
+---
+
 ## Day 77 — A stream of light runs above the broken ground.
 
 2026-12-01 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/77)
@@ -1358,28 +1381,5 @@ BIT held Aegis steady until the circling signal faded.
 | Data fragments | 22 | 22 |
 
 
-
-Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
-
----
-
-## Day 18 — Every pulse returns with a different answer.
-
-2026-10-01 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/18)
-
-**Decision:** A. Learn to read an Echo Map — autopilot (no valid votes)
-
-BIT learned Echo Map, a way to read routes carried by returning signals.
-
-**Remembered:** +5 XP · insight +2
-
-| After this encounter | Before | After |
-| :--- | ---: | ---: |
-| Energy | 86 | 86 |
-| Core stability | 84 | 84 |
-| Bond | 45 | 45 |
-| Data fragments | 32 | 22 |
-
-New ability: **echo-map**.
 
 Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
