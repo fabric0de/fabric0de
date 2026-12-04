@@ -6,6 +6,29 @@ Encounters, choices, and memories of a digital life. No scheduled reset or fixed
 
 The latest 60 encounters appear below. Every encounter is retained in the state file.
 
+## Day 79 — A damaged memory is asking to be remembered.
+
+2026-12-04 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/79)
+
+**Decision:** B. Carry it until its owner is found — autopilot (no valid votes)
+
+BIT kept the unfinished recording safe rather than rewriting what it could not understand.
+
+**Remembered:** +3 XP · resolve +1 · resonance +1
+
+| After this encounter | Before | After |
+| :--- | ---: | ---: |
+| Energy | 76 | 76 |
+| Core stability | 94 | 94 |
+| Bond | 100 | 100 |
+| Data fragments | 56 | 56 |
+
+
+
+Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
+
+---
+
 ## Day 78 — The Echo Map reveals a forgotten route.
 
 2026-12-02 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/78)
@@ -1355,29 +1378,6 @@ BIT kept the unfinished recording safe rather than rewriting what it could not u
 | Energy | 76 | 76 |
 | Core stability | 87 | 87 |
 | Bond | 55 | 62 |
-| Data fragments | 22 | 22 |
-
-
-
-Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
-
----
-
-## Day 19 — Something small is hiding behind BIT’s field.
-
-2026-10-02 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/19)
-
-**Decision:** A. Hold the field until the signal passes — autopilot (no valid votes)
-
-BIT held Aegis steady until the circling signal faded.
-
-**Remembered:** +3 XP · resolve +2
-
-| After this encounter | Before | After |
-| :--- | ---: | ---: |
-| Energy | 86 | 76 |
-| Core stability | 84 | 87 |
-| Bond | 45 | 55 |
 | Data fragments | 22 | 22 |
 
 
