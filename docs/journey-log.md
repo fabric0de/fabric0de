@@ -6,6 +6,29 @@ Encounters, choices, and memories of a digital life. No scheduled reset or fixed
 
 The latest 60 encounters appear below. Every encounter is retained in the state file.
 
+## Day 80 — A familiar voice appears in an unfamiliar memory.
+
+2026-12-05 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/80)
+
+**Decision:** B. Keep the dream’s details intact — autopilot (no valid votes)
+
+BIT preserved the dream without rewriting its unfamiliar details.
+
+**Remembered:** +3 XP · insight +1 · resolve +1
+
+| After this encounter | Before | After |
+| :--- | ---: | ---: |
+| Energy | 76 | 82 |
+| Core stability | 94 | 94 |
+| Bond | 100 | 100 |
+| Data fragments | 56 | 50 |
+
+
+
+Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
+
+---
+
 ## Day 79 — A damaged memory is asking to be remembered.
 
 2026-12-04 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/79)
@@ -1356,29 +1379,6 @@ BIT sorted its collection and found usable fragments among the familiar patterns
 | Core stability | 87 | 87 |
 | Bond | 62 | 62 |
 | Data fragments | 22 | 28 |
-
-
-
-Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
-
----
-
-## Day 20 — A damaged memory is asking to be remembered.
-
-2026-10-03 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/20)
-
-**Decision:** B. Carry it until its owner is found — autopilot (no valid votes)
-
-BIT kept the unfinished recording safe rather than rewriting what it could not understand.
-
-**Remembered:** +3 XP · resolve +1 · resonance +1
-
-| After this encounter | Before | After |
-| :--- | ---: | ---: |
-| Energy | 76 | 76 |
-| Core stability | 87 | 87 |
-| Bond | 55 | 62 |
-| Data fragments | 22 | 22 |
 
 
 

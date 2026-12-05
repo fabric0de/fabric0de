@@ -1,10 +1,10 @@
 {
   "version": 2,
   "world": {
-    "energy": 76,
+    "energy": 82,
     "stability": 94,
     "bond": 100,
-    "fragments": 56,
+    "fragments": 50,
     "abilities": [
       "memory-thread",
       "aegis",
@@ -3865,14 +3865,65 @@
       "metrics": {
         "status": "curious"
       }
+    },
+    {
+      "day": 80,
+      "incidentId": "shared-dream",
+      "title": "A familiar voice appears in an unfamiliar memory.",
+      "resolvedAt": "2026-12-05T08:00:00.000Z",
+      "issueNumber": 80,
+      "decision": {
+        "choice": "B",
+        "reason": "autopilot",
+        "counts": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "voters": 0
+      },
+      "choiceTitle": "Keep the dream’s details intact",
+      "explanation": "BIT preserved the dream without rewriting its unfamiliar details.",
+      "learning": {
+        "insight": 1,
+        "resolve": 1
+      },
+      "experience": 3,
+      "before": {
+        "energy": 76,
+        "stability": 94,
+        "bond": 100,
+        "fragments": 56,
+        "abilities": [
+          "memory-thread",
+          "aegis",
+          "phase-step",
+          "echo-map"
+        ]
+      },
+      "after": {
+        "energy": 82,
+        "stability": 94,
+        "bond": 100,
+        "fragments": 50,
+        "abilities": [
+          "memory-thread",
+          "aegis",
+          "phase-step",
+          "echo-map"
+        ]
+      },
+      "metrics": {
+        "status": "curious"
+      }
     }
   ],
   "round": {
-    "day": 80,
-    "incidentId": "shared-dream",
-    "openedAt": "2026-12-04T16:37:52.207Z",
-    "closesAt": "2026-12-05T08:00:00.000Z",
-    "issueNumber": 80,
-    "quip": "Someone dreamed of a sky. I have been thinking about it all morning."
+    "day": 81,
+    "incidentId": "fragment-rain",
+    "openedAt": "2026-12-05T16:47:15.456Z",
+    "closesAt": "2026-12-06T08:00:00.000Z",
+    "issueNumber": 81,
+    "quip": "I tried catching the light. This time it stayed."
   }
 }
