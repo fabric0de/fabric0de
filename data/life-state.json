@@ -1,10 +1,10 @@
 {
   "version": 2,
   "world": {
-    "energy": 82,
-    "stability": 94,
+    "energy": 80,
+    "stability": 98,
     "bond": 100,
-    "fragments": 50,
+    "fragments": 55,
     "abilities": [
       "memory-thread",
       "aegis",
@@ -3916,14 +3916,64 @@
       "metrics": {
         "status": "curious"
       }
+    },
+    {
+      "day": 81,
+      "incidentId": "fragment-rain",
+      "title": "Fragments are falling like luminous snow.",
+      "resolvedAt": "2026-12-06T08:00:00.000Z",
+      "issueNumber": 81,
+      "decision": {
+        "choice": "B",
+        "reason": "autopilot",
+        "counts": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "voters": 0
+      },
+      "choiceTitle": "Study the pattern in the falling data",
+      "explanation": "BIT recognized a repeating pattern and steadied its core to match the rhythm.",
+      "learning": {
+        "insight": 2
+      },
+      "experience": 3,
+      "before": {
+        "energy": 82,
+        "stability": 94,
+        "bond": 100,
+        "fragments": 50,
+        "abilities": [
+          "memory-thread",
+          "aegis",
+          "phase-step",
+          "echo-map"
+        ]
+      },
+      "after": {
+        "energy": 80,
+        "stability": 98,
+        "bond": 100,
+        "fragments": 55,
+        "abilities": [
+          "memory-thread",
+          "aegis",
+          "phase-step",
+          "echo-map"
+        ]
+      },
+      "metrics": {
+        "status": "curious"
+      }
     }
   ],
   "round": {
-    "day": 81,
-    "incidentId": "fragment-rain",
-    "openedAt": "2026-12-05T16:47:15.456Z",
-    "closesAt": "2026-12-06T08:00:00.000Z",
-    "issueNumber": 81,
-    "quip": "I tried catching the light. This time it stayed."
+    "day": 82,
+    "incidentId": "sky-gap",
+    "openedAt": "2026-12-06T16:46:54.849Z",
+    "closesAt": "2026-12-07T08:00:00.000Z",
+    "issueNumber": 82,
+    "quip": "The ground ends here. Apparently the possibilities do not."
   }
 }
