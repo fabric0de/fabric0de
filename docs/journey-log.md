@@ -6,6 +6,29 @@ Encounters, choices, and memories of a digital life. No scheduled reset or fixed
 
 The latest 60 encounters appear below. Every encounter is retained in the state file.
 
+## Day 83 — For once, the static is quiet.
+
+2026-12-08 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/83)
+
+**Decision:** A. Practice holding a steady pulse — autopilot (no valid votes)
+
+BIT practiced a steady pulse and found it easier to hold its core together.
+
+**Remembered:** +3 XP · resolve +2
+
+| After this encounter | Before | After |
+| :--- | ---: | ---: |
+| Energy | 78 | 92 |
+| Core stability | 100 | 100 |
+| Bond | 100 | 100 |
+| Data fragments | 55 | 55 |
+
+
+
+Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
+
+---
+
 ## Day 82 — A stream of light runs above the broken ground.
 
 2026-12-07 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/82)
@@ -1356,29 +1379,6 @@ BIT marked the uncertain sections and turned the route into a clearer memory.
 | Core stability | 99 | 100 |
 | Bond | 62 | 62 |
 | Data fragments | 33 | 29 |
-
-
-
-Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
-
----
-
-## Day 23 — Fragments are falling like luminous snow.
-
-2026-10-06 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/23)
-
-**Decision:** B. Study the pattern in the falling data — autopilot (no valid votes)
-
-BIT recognized a repeating pattern and steadied its core to match the rhythm.
-
-**Remembered:** +3 XP · insight +2
-
-| After this encounter | Before | After |
-| :--- | ---: | ---: |
-| Energy | 84 | 82 |
-| Core stability | 95 | 99 |
-| Bond | 62 | 62 |
-| Data fragments | 28 | 33 |
 
 
 

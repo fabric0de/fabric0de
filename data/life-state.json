@@ -1,7 +1,7 @@
 {
   "version": 2,
   "world": {
-    "energy": 78,
+    "energy": 92,
     "stability": 100,
     "bond": 100,
     "fragments": 55,
@@ -4016,14 +4016,64 @@
       "metrics": {
         "status": "curious"
       }
+    },
+    {
+      "day": 83,
+      "incidentId": "quiet-sector",
+      "title": "For once, the static is quiet.",
+      "resolvedAt": "2026-12-08T08:00:00.000Z",
+      "issueNumber": 83,
+      "decision": {
+        "choice": "A",
+        "reason": "autopilot",
+        "counts": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "voters": 0
+      },
+      "choiceTitle": "Practice holding a steady pulse",
+      "explanation": "BIT practiced a steady pulse and found it easier to hold its core together.",
+      "learning": {
+        "resolve": 2
+      },
+      "experience": 3,
+      "before": {
+        "energy": 78,
+        "stability": 100,
+        "bond": 100,
+        "fragments": 55,
+        "abilities": [
+          "memory-thread",
+          "aegis",
+          "phase-step",
+          "echo-map"
+        ]
+      },
+      "after": {
+        "energy": 92,
+        "stability": 100,
+        "bond": 100,
+        "fragments": 55,
+        "abilities": [
+          "memory-thread",
+          "aegis",
+          "phase-step",
+          "echo-map"
+        ]
+      },
+      "metrics": {
+        "status": "curious"
+      }
     }
   ],
   "round": {
-    "day": 83,
-    "incidentId": "quiet-sector",
-    "openedAt": "2026-12-07T21:21:42.584Z",
-    "closesAt": "2026-12-08T08:00:00.000Z",
-    "issueNumber": 83,
-    "quip": "No great discovery today. I think I like being here."
+    "day": 84,
+    "incidentId": "guardian-pulse",
+    "openedAt": "2026-12-08T19:59:35.302Z",
+    "closesAt": "2026-12-09T08:00:00.000Z",
+    "issueNumber": 84,
+    "quip": "The sparks are gathering with such bright purpose, even if that circling signal outside is being a little repetitive."
   }
 }
