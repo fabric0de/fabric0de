@@ -14,17 +14,17 @@ A digital life shaped by your choices.
 
 <img src="./assets/creature/growth-8-7d033cab2773.png" width="144" height="144" alt="BIT, an evolving digital life">
 
-**BIT** · ever-evolving · **curious** · `DAY 084`
+**BIT** · ever-evolving · **curious** · `DAY 085`
 
-Growth **10** · **257 XP** · next growth at **264 XP** · drawn to **resolve**
+Growth **10** · **260 XP** · next growth at **264 XP** · drawn to **resolve**
 
 <sub>A new appearance is pending.</sub>
 
-> The sparks are gathering with such bright purpose, even if that circling signal outside is being a little repetitive.
+> Someone dreamed of a sky. I have been thinking about it all morning.
 
-Today — **Something small is hiding behind BIT’s field.**
+Today — **A familiar voice appears in an unfamiliar memory.**
 
-[Read the encounter & vote →](https://github.com/fabric0de/fabric0de/issues/84)
+[Read the encounter & vote →](https://github.com/fabric0de/fabric0de/issues/85)
 
 <sub>Daily at 08:00 UTC</sub>
 

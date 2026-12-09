@@ -6,6 +6,29 @@ Encounters, choices, and memories of a digital life. No scheduled reset or fixed
 
 The latest 60 encounters appear below. Every encounter is retained in the state file.
 
+## Day 84 — Something small is hiding behind BIT’s field.
+
+2026-12-09 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/84)
+
+**Decision:** A. Hold the field until the signal passes — autopilot (no valid votes)
+
+BIT held Aegis steady until the circling signal faded.
+
+**Remembered:** +3 XP · resolve +2
+
+| After this encounter | Before | After |
+| :--- | ---: | ---: |
+| Energy | 92 | 82 |
+| Core stability | 100 | 100 |
+| Bond | 100 | 100 |
+| Data fragments | 55 | 55 |
+
+
+
+Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
+
+---
+
 ## Day 83 — For once, the static is quiet.
 
 2026-12-08 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/83)
@@ -1356,29 +1379,6 @@ BIT kept the unfinished recording safe rather than rewriting what it could not u
 | Core stability | 100 | 100 |
 | Bond | 62 | 69 |
 | Data fragments | 29 | 29 |
-
-
-
-Votes: A 0 · B 0 · C 0. Includes six energy recovered after the encounter; meters stop at their limits.
-
----
-
-## Day 24 — The Echo Map reveals a forgotten route.
-
-2026-10-07 08:00 UTC · [Voting issue](https://github.com/fabric0de/fabric0de/issues/24)
-
-**Decision:** B. Chart the route before entering — autopilot (no valid votes)
-
-BIT marked the uncertain sections and turned the route into a clearer memory.
-
-**Remembered:** +3 XP · insight +2
-
-| After this encounter | Before | After |
-| :--- | ---: | ---: |
-| Energy | 82 | 88 |
-| Core stability | 99 | 100 |
-| Bond | 62 | 62 |
-| Data fragments | 33 | 29 |
 
 
 
