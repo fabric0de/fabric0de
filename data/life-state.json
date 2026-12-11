@@ -1,10 +1,10 @@
 {
   "version": 2,
   "world": {
-    "energy": 82,
+    "energy": 76,
     "stability": 100,
     "bond": 100,
-    "fragments": 55,
+    "fragments": 63,
     "abilities": [
       "memory-thread",
       "aegis",
@@ -4116,14 +4116,64 @@
       "metrics": {
         "status": "curious"
       }
+    },
+    {
+      "day": 85,
+      "incidentId": "shared-dream",
+      "title": "A familiar voice appears in an unfamiliar memory.",
+      "resolvedAt": "2026-12-10T08:00:00.000Z",
+      "issueNumber": 85,
+      "decision": {
+        "choice": "A",
+        "reason": "autopilot",
+        "counts": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "voters": 0
+      },
+      "choiceTitle": "Explore the edge of the dream",
+      "explanation": "BIT explored the dream’s edge and returned with new patterns to remember.",
+      "learning": {
+        "exploration": 2
+      },
+      "experience": 3,
+      "before": {
+        "energy": 82,
+        "stability": 100,
+        "bond": 100,
+        "fragments": 55,
+        "abilities": [
+          "memory-thread",
+          "aegis",
+          "phase-step",
+          "echo-map"
+        ]
+      },
+      "after": {
+        "energy": 76,
+        "stability": 100,
+        "bond": 100,
+        "fragments": 63,
+        "abilities": [
+          "memory-thread",
+          "aegis",
+          "phase-step",
+          "echo-map"
+        ]
+      },
+      "metrics": {
+        "status": "curious"
+      }
     }
   ],
   "round": {
-    "day": 85,
-    "incidentId": "shared-dream",
-    "openedAt": "2026-12-09T23:02:29.782Z",
-    "closesAt": "2026-12-10T08:00:00.000Z",
-    "issueNumber": 85,
-    "quip": "Someone dreamed of a sky. I have been thinking about it all morning."
+    "day": 86,
+    "incidentId": "glitch-storm",
+    "openedAt": "2026-12-11T01:02:29.102Z",
+    "closesAt": "2026-12-11T08:00:00.000Z",
+    "issueNumber": 86,
+    "quip": "The sky is buffering. I would like it to stop."
   }
 }
