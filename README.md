@@ -14,17 +14,17 @@ A digital life shaped by your choices.
 
 <img src="./assets/creature/growth-8-7d033cab2773.png" width="144" height="144" alt="BIT, an evolving digital life">
 
-**BIT** · ever-evolving · **curious** · `DAY 087`
+**BIT** · ever-evolving · **curious** · `DAY 088`
 
-Growth **11** · **266 XP** · next growth at **288 XP** · drawn to **resolve**
+Growth **11** · **269 XP** · next growth at **288 XP** · drawn to **resolve**
 
 <sub>A new appearance is pending.</sub>
 
-> I do not know whose memory this is. It sounds lonely.
+> I tried catching the light. This time it stayed.
 
-Today — **A damaged memory is asking to be remembered.**
+Today — **Fragments are falling like luminous snow.**
 
-[Read the encounter & vote →](https://github.com/fabric0de/fabric0de/issues/87)
+[Read the encounter & vote →](https://github.com/fabric0de/fabric0de/issues/88)
 
 <sub>Daily at 08:00 UTC</sub>
 
