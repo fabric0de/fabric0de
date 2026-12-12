@@ -1,10 +1,10 @@
 {
   "version": 2,
   "world": {
-    "energy": 76,
+    "energy": 82,
     "stability": 100,
     "bond": 100,
-    "fragments": 63,
+    "fragments": 55,
     "abilities": [
       "memory-thread",
       "aegis",
@@ -4166,14 +4166,64 @@
       "metrics": {
         "status": "curious"
       }
+    },
+    {
+      "day": 86,
+      "incidentId": "glitch-storm",
+      "title": "A glitch storm is crossing the quiet sector.",
+      "resolvedAt": "2026-12-11T08:00:00.000Z",
+      "issueNumber": 86,
+      "decision": {
+        "choice": "B",
+        "reason": "autopilot",
+        "counts": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "voters": 0
+      },
+      "choiceTitle": "Anchor the shelter with collected fragments",
+      "explanation": "BIT anchored the shelter and made room for a wandering spark until the storm passed.",
+      "learning": {
+        "resolve": 2
+      },
+      "experience": 3,
+      "before": {
+        "energy": 76,
+        "stability": 100,
+        "bond": 100,
+        "fragments": 63,
+        "abilities": [
+          "memory-thread",
+          "aegis",
+          "phase-step",
+          "echo-map"
+        ]
+      },
+      "after": {
+        "energy": 82,
+        "stability": 100,
+        "bond": 100,
+        "fragments": 55,
+        "abilities": [
+          "memory-thread",
+          "aegis",
+          "phase-step",
+          "echo-map"
+        ]
+      },
+      "metrics": {
+        "status": "curious"
+      }
     }
   ],
   "round": {
-    "day": 86,
-    "incidentId": "glitch-storm",
-    "openedAt": "2026-12-11T01:02:29.102Z",
-    "closesAt": "2026-12-11T08:00:00.000Z",
-    "issueNumber": 86,
-    "quip": "The sky is buffering. I would like it to stop."
+    "day": 87,
+    "incidentId": "lost-memory",
+    "openedAt": "2026-12-12T01:07:23.887Z",
+    "closesAt": "2026-12-12T08:00:00.000Z",
+    "issueNumber": 87,
+    "quip": "I do not know whose memory this is. It sounds lonely."
   }
 }
