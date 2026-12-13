@@ -5,7 +5,7 @@
 <stop offset="0" stop-color="#151514"/><stop offset="0.2" stop-color="#494948"/><stop offset="0.4" stop-color="#101010"/><stop offset="0.6" stop-color="#202020"/><stop offset="0.8" stop-color="#484846"/><stop offset="1" stop-color="#151514"/>
 </linearGradient></defs>
 <rect width="600" height="300" fill="#f5f3eb"/>
-<g transform="translate(-6 150)"><g class="vinyl">
+<g transform="translate(-15 150) scale(.91)"><g class="vinyl">
 <circle r="148" fill="url(#sheen)" stroke="black" stroke-width="2"/>
 <circle r="52" fill="none" stroke="white" opacity="0.32" stroke-width=".8"/>
 <circle r="54.4" fill="none" stroke="white" opacity="0.12" stroke-width=".8"/>
@@ -46,16 +46,67 @@
 <circle r="138.39999999999998" fill="none" stroke="white" opacity="0.12" stroke-width=".8"/>
 <circle r="140.8" fill="none" stroke="white" opacity="0.12" stroke-width=".8"/>
 <circle r="143.2" fill="none" stroke="white" opacity="0.12" stroke-width=".8"/>
-<circle r="48" fill="#ff5125"/><path d="M-42 0a42 42 0 0 1 84 0Z" fill="#f5f3eb"/>
-<circle r="6" fill="#151514"/></g></g>
+<circle r="49" fill="#ff5125"/><path d="M-42 0a42 42 0 0 1 84 0Z" fill="#f5f3eb"/>
+<circle r="39" stroke="#151514" opacity=".6" fill="none"/><circle r="6" fill="#151514"/></g></g>
 
-<circle cx="170" cy="42" r="6" fill="#ff5125"/>
-<text x="184" y="48" font-size="18" fill="#151514" font-family="monospace" letter-spacing="2">LAST PLAYED</text>
-<text x="561" y="48" font-size="18" fill="#151514" text-anchor="end">fabric0de.fm</text>
-<text x="164" y="111" font-size="51" fill="#151514" font-weight="bold">Honey</text>
-<text x="164" y="150" font-size="27" fill="#151514" font-weight="bold">Mariah Carey</text>
-<text x="164" y="183" font-size="22" fill="#57554f" >Butterfly · 2022</text>
-<path d="M164 219H562" stroke="#ff5125" stroke-width="3"/>
-<text x="164" y="261" font-size="18" fill="#151514" font-family="monospace">Open in Spotify ↗</text>
-<text x="562" y="261" font-size="18" fill="#151514" text-anchor="end" font-family="monospace">5:00</text>
+<circle cx="162" cy="39" r="7" fill="#f5f3eb" stroke="#ff5125" stroke-width="3"/>
+<text x="180" y="46" font-size="20" fill="#151514" font-family="monospace" letter-spacing="1">LAST PLAYED</text>
+<text x="567" y="46" font-size="22" fill="#151514" font-weight="bold" font-style="italic" text-anchor="end" letter-spacing="-.8">fabric0de.fm</text>
+<text x="155" y="112" font-size="56" fill="#151514" font-weight="bold" letter-spacing="-.6">Honey</text>
+<text x="155" y="151" font-size="31" fill="#151514" font-weight="bold" letter-spacing="-.6">Mariah Carey</text>
+<text x="155" y="184" font-size="25" fill="#59564f" >Butterfly · 2022</text>
+<path d="M157 217v4" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M165 217v4" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M173 216v6" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M181 215v8" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M189 213v12" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M197 214v10" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M205 215v8" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M213 214v10" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M221 214v10" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M229 215v8" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M237 212v14" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M245 208v22" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M253 209v20" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M261 212v14" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M269 212v14" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M277 211v16" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M285 214v10" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M293 213v12" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M301 206v26" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M309 204v30" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M317 209v20" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M325 210v18" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M333 209v20" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M341 213v12" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M349 215v8" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M357 208v22" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M365 203v32" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M373 206v26" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M381 209v20" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M389 208v22" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M397 210v18" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M405 215v8" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M413 213v12" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M421 206v26" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M429 206v26" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M437 210v18" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M445 210v18" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M453 210v18" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M461 214v10" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M469 216v6" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M477 212v14" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M485 210v18" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M493 212v14" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M501 213v12" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M509 213v12" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M517 215v8" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M525 217v4" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M533 216v6" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M541 215v8" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M549 216v6" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M557 216v6" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<path d="M565 217v4" stroke="#ff5125" stroke-width="4" stroke-linecap="round"/>
+<text x="155" y="274" font-size="22" fill="#151514" font-weight="bold">Open in Spotify ↗</text>
+<text x="567" y="274" font-size="22" fill="#151514" text-anchor="end" font-family="monospace">5:00</text>
 </svg>

@@ -39,23 +39,34 @@ function xml(value: string) {
     .replaceAll('"', '&quot;');
 }
 function fitted(label: string, y: number, size: number, muted = false) {
+  // Reserve enough room for wide letters and the ellipsis on narrow displays.
   let width = 0,
     result = '';
+  const limit = muted ? 19 : 16;
   for (const c of label) {
-    width += c.codePointAt(0)! > 255 ? 1 : /[MW@]/.test(c) ? 0.95 : 0.59;
-    if (width > 24) {
+    const units =
+      c.codePointAt(0)! > 255 || /[MW@%]/.test(c)
+        ? 1
+        : /[A-Z]/.test(c)
+          ? 0.75
+          : /[il .,'!]/.test(c)
+            ? 0.32
+            : 0.6;
+    if (width + units > limit) {
       result += '…';
+      width += 1;
       break;
     }
+    width += units;
     result += c;
   }
   return type(
-    164,
+    155,
     y,
-    Math.min(size, Math.floor(379 / Math.max(1, width))),
+    Math.min(size, Math.floor(405 / Math.max(1, width))),
     xml(result),
-    muted ? '#57554f' : ink,
-    muted ? '' : 'font-weight="bold"'
+    muted ? '#59564f' : ink,
+    muted ? '' : 'font-weight="bold" letter-spacing="-.6"'
   );
 }
 export type Track = {
@@ -110,12 +121,18 @@ export function banner(track?: Track) {
 @media (prefers-reduced-motion:reduce){.vinyl,.level{animation:none}}
 </style>`
     : '';
-  const divider = track?.playing
-    ? repeat(50, (i) => {
-        const h = 4 + Math.round(10 * Math.sin(i * 0.57) ** 2);
-        return `<path class="level" d="M${166 + i * 8} ${219 - h}v${h * 2}" stroke="${red}" stroke-width="4" style="animation-delay:-${(i * 37) % 140}0ms"/>`;
-      })
-    : `<path d="M164 219H562" stroke="${red}" stroke-width="3"/>`;
+  const divider = repeat(52, (i) => {
+    const envelope = Math.sin((Math.PI * i) / 51);
+    const h =
+      2 +
+      Math.round(
+        envelope * (4 + 8 * Math.sin(i * 0.41) ** 2 + 3 * Math.cos(i * 1.7))
+      );
+    const animation = track?.playing
+      ? ` class="level" style="animation-delay:-${(i * 137) % 1400}ms"`
+      : '';
+    return `<path${animation} d="M${157 + i * 8} ${219 - h}v${2 * h}" stroke="${red}" stroke-width="4" stroke-linecap="round"/>`;
+  });
   return svg(
     600,
     300,
@@ -125,20 +142,20 @@ ${motion}
 ${[ink, '#494948', '#101010', '#202020', '#484846', ink].map((c, i) => `<stop offset="${i / 5}" stop-color="${c}"/>`).join('')}
 </linearGradient></defs>
 <rect width="600" height="300" fill="${paper}"/>
-<g transform="translate(-6 150)"><g class="vinyl">
+<g transform="translate(-15 150) scale(.91)"><g class="vinyl">
 <circle r="148" fill="url(#sheen)" stroke="black" stroke-width="2"/>
 ${repeat(39, (i) => `<circle r="${52 + i * 2.4}" fill="none" stroke="white" opacity="${i % 8 === 0 ? 0.32 : 0.12}" stroke-width=".8"/>`)}
-<circle r="48" fill="${red}"/><path d="M-42 0a42 42 0 0 1 84 0Z" fill="${paper}"/>
-<circle r="6" fill="${ink}"/></g></g>
+<circle r="49" fill="${red}"/><path d="M-42 0a42 42 0 0 1 84 0Z" fill="${paper}"/>
+<circle r="39" stroke="${ink}" opacity=".6" fill="none"/><circle r="6" fill="${ink}"/></g></g>
 
-<circle cx="170" cy="42" r="6" fill="${red}"/>
-${type(184, 48, 18, status, ink, 'font-family="monospace" letter-spacing="2"')}
-${type(561, 48, 18, 'fabric0de.fm', ink, 'text-anchor="end"')}
-${fitted(title, detail ? 111 : 131, 51)}
-${fitted(artist, detail ? 150 : 170, 27)}
-${detail ? fitted(detail, 183, 22, true) : ''}
+<circle cx="162" cy="39" r="7" fill="${track?.playing ? red : paper}" stroke="${red}" stroke-width="3"/>
+${type(180, 46, 20, status, ink, 'font-family="monospace" letter-spacing="1"')}
+${type(567, 46, 22, 'fabric0de.fm', ink, 'font-weight="bold" font-style="italic" text-anchor="end" letter-spacing="-.8"')}
+${fitted(title, detail ? 112 : 132, 56)}
+${fitted(artist, detail ? 151 : 174, 31)}
+${detail ? fitted(detail, 184, 25, true) : ''}
 ${divider}
-${type(164, 261, 18, track ? 'Open in Spotify ↗' : 'STEREO', ink, 'font-family="monospace"')}
-${type(562, 261, 18, track ? clock(track.duration) : 'F — 01', ink, 'text-anchor="end" font-family="monospace"')}`
+${type(155, 274, 22, track ? 'Open in Spotify ↗' : 'STEREO', ink, 'font-weight="bold"')}
+${type(567, 274, 22, track ? clock(track.duration) : 'F — 01', ink, 'text-anchor="end" font-family="monospace"')}`
   );
 }

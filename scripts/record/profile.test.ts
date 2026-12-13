@@ -75,3 +75,22 @@ test('empty history uses the original sleeve and API errors stop publication', a
     /429/
   );
 });
+
+test('developer intro survives a refresh and long titles retain accessible text', () => {
+  const name = '긴 제목으로 테스트하는 음반의 아주 긴 이름과 특수문자 <&>';
+  const track = {
+    id: 'abc123',
+    title: name,
+    artist: '가수',
+    playing: false,
+    duration: 200000,
+  };
+  for (const state of [undefined, track, { ...track, playing: true }]) {
+    assert.match(profile(state), /Software Engineer[\s\S]*TypeScript.*Rust/);
+    assert.doesNotMatch(profile(state), /mailto:|github.com\//);
+  }
+  assert.match(banner(track), /…<\/text>/);
+  assert.match(banner(track), /특수문자 &lt;&amp;&gt;/);
+  assert.match(profile(track), /Last played on Spotify/);
+  assert.match(profile({ ...track, playing: true }), /Now playing on Spotify/);
+});

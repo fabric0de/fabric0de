@@ -65,7 +65,12 @@ export async function playback(
 }
 export function profile(t?: Track) {
   const alt = t
-    ? ['Spotify', t.title, t.artist, albumLabel(t)]
+    ? [
+        t.playing ? 'Now playing on Spotify' : 'Last played on Spotify',
+        t.title,
+        t.artist,
+        albumLabel(t),
+      ]
         .filter(Boolean)
         .join(' · ')
         .replace(/[^\p{L}\p{N} .,–—-]/gu, (c) => '&#' + c.codePointAt(0) + ';')
@@ -73,6 +78,7 @@ export function profile(t?: Track) {
   const player = `<img width="33%" src="${t?.image ?? './assets/cover.svg'}" alt=""><img width="66%" src="./assets/album.svg" alt="${alt}">`;
   return `<p>${t ? `<a href="https://open.spotify.com/track/${t.id}">${player}</a>` : player}</p>
 
-**JungHyeon** · I like understanding how things work and making them simpler.
+**JungHyeon** &nbsp; / &nbsp; Software Engineer<br>
+I build editor extensions and Git clients with \`TypeScript\` and \`Rust\`.
 `;
 }
