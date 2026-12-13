@@ -132,7 +132,9 @@ test('only a bounded Spotify JPEG can be included in the cassette', async () => 
 
 test('cassette URL changes only when the rendered image changes', () => {
   const url = (svg: string) =>
-    profile(undefined, svg).match(/album\.svg\?v=[a-f0-9]{16}/)?.[0];
+    profile(undefined, svg).match(
+      /raw\.githubusercontent\.com\/fabric0de\/fabric0de\/main\/assets\/album\.svg\?v=[a-f0-9]{16}/
+    )?.[0];
   assert.ok(url('a'));
   assert.equal(url('a'), url('a'));
   assert.notEqual(url('a'), url('b'));

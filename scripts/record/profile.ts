@@ -113,6 +113,6 @@ export function profile(t?: Track, svg = '') {
         .join(' · ')
         .replace(/[^\p{L}\p{N} .,–—-]/gu, (c) => '&#' + c.codePointAt(0) + ';')
     : 'still becoming. — fabric0de';
-  const player = `<img width="100%" src="./assets/album.svg?v=${version}" alt="JungHyeon · Software Engineer · ${alt}">`;
+  const player = `<img width="100%" src="https://raw.githubusercontent.com/fabric0de/fabric0de/main/assets/album.svg?v=${version}" alt="JungHyeon · Software Engineer · ${alt}">`;
   return `<p>${t ? `<a href="https://open.spotify.com/track/${t.id}">${player}</a>` : player}</p>\n`;
 }
