@@ -8,12 +8,14 @@
     "game:update": "tsx ./scripts/game/run.ts",
     "game:simulate": "tsx ./scripts/game/simulate.ts",
     "creature:grow": "tsx ./scripts/game/run.ts --images",
-    "test": "npm run test:game",
+    "test": "node --import tsx --test scripts/game/*.test.ts scripts/record/*.test.ts",
     "test:game": "tsx --test ./scripts/game/*.test.ts",
     "build": "tsc",
     "format": "prettier --write \"scripts/**/*.{ts,js}\"",
     "format:check": "prettier --check \"scripts/**/*.{ts,js}\"",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "album": "node --import tsx scripts/record/run.ts",
+    "spotify:connect": "node scripts/record/connect.mjs"
   },
   "engines": {
     "node": ">=22"

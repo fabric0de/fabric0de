@@ -1,5 +1,7 @@
 # Still becoming
 
+> Archived at [Day 88](./bit.md). Automated voting and growth have stopped. The following notes describe the original game.
+
 BIT is a digital life that awakens inside this profile. Visitors choose how it responds to unfamiliar signals, damaged memories, and other lifeforms. Choices become lasting experience; AI generates new appearances without a predetermined species or evolution tree.
 
 [Profile](../README.md) · [Growth album](./creature-album.md) · [Journey log](./journey-log.md)

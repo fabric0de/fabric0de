@@ -46,7 +46,7 @@ async function main(): Promise<void> {
     ? JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
     : createCreatureManifest();
   validateCreatureManifest(creature);
-  const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+  const readme = fs.readFileSync(path.join(root, 'docs/bit.md'), 'utf8');
   // Check the editable boundary before any external writes.
   replaceSection(readme, game, repo, creature);
   if (args.includes('--publish')) {
@@ -74,7 +74,17 @@ async function main(): Promise<void> {
   validateCreatureManifest(creature);
   writeAtomic('data/life-state.json', JSON.stringify(game, null, 2) + '\n');
   writeAtomic('data/creature.json', JSON.stringify(creature, null, 2) + '\n');
-  writeAtomic('README.md', replaceSection(readme, game, repo, creature));
+  writeAtomic(
+    'docs/bit.md',
+    replaceSection(readme, game, repo, creature)
+      .replace('src="./assets/', 'src="../assets/')
+      .replaceAll('](./docs/', '](./')
+      .replace('Read the encounter & vote →', 'View archived encounter')
+      .replace(
+        'Daily at 08:00 UTC',
+        'Archived after ' + game.history.length + ' completed encounters'
+      )
+  );
   writeAtomic('docs/journey-log.md', renderLog(game, repo));
   writeAtomic('docs/creature-album.md', renderCreatureAlbum(game, creature));
   console.log(
