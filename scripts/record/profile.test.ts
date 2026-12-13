@@ -8,14 +8,26 @@ const song = {
   name: 'A & <B>',
   artists: [{ name: '가수' }],
   duration_ms: 179000,
-  album: { images: [{ url: 'https://i.scdn.co/image/abcd' }] },
+  album: {
+    name: 'B & C',
+    release_date: '1997-09-16',
+    images: [{ url: 'https://i.scdn.co/image/abcd' }],
+  },
 };
-test('playing uses live progress, escaped text, album art and a Spotify link', async () => {
+test('playing uses motion, escaped text, album art and a Spotify link', async () => {
   const track = await playback('fake', async (url) => {
     assert.match(String(url), /currently-playing$/);
     return Response.json({ is_playing: true, item: song, progress_ms: 65000 });
   });
-  assert.match(banner(track), /1:05 \/ 2:59/);
+  assert.match(banner(track), /2:59/);
+  assert.match(banner(track), /animation:spin/);
+  assert.match(banner(track), /prefers-reduced-motion/);
+  assert.doesNotMatch(profile(track), /mailto:|@gmail/);
+  const later = await playback('fake', async () =>
+    Response.json({ is_playing: true, item: song, progress_ms: 95000 })
+  );
+  assert.equal(banner(later), banner(track));
+  assert.equal(profile(later), profile(track));
   assert.match(banner(track), /A &amp; &lt;B&gt;/);
   assert.match(profile(track), /open.spotify.com\/track\/abc123/);
   assert.match(profile(track), /i.scdn.co\/image\/abcd/);
@@ -38,8 +50,9 @@ test('idle, paused or podcast playback shows the last song', async () => {
     );
     assert.equal(track?.playing, false);
     assert.match(banner(track), /LAST PLAYED/);
-    assert.equal(track?.at, '12-13 01:30 KST');
-    assert.equal(track?.progress, null);
+    assert.match(banner(track), /B &amp; C · 1997/);
+    assert.doesNotMatch(banner(track) + profile(track), /KST|2026-12-12/);
+    assert.doesNotMatch(banner(track), /animation:spin|animation:beat/);
   }
 });
 test('empty history uses the original sleeve and API errors stop publication', async () => {
@@ -48,7 +61,7 @@ test('empty history uses the original sleeve and API errors stop publication', a
     async () => new Response(null, { status: 204 })
   );
   assert.match(profile(empty), /cover.svg/);
-  assert.doesNotMatch(profile(empty), /Spotify|repos|records|BIT/i);
+  assert.doesNotMatch(profile(empty), /Spotify|repos|records|BIT|mailto:/i);
   await assert.rejects(
     playback('fake', async () => new Response(null, { status: 429 })),
     /429/
