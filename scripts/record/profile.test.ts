@@ -26,6 +26,14 @@ test('playing uses motion, escaped text, album art and a Spotify link', async ()
   const later = await playback('fake', async () =>
     Response.json({ is_playing: true, item: song, progress_ms: 95000 })
   );
+  assert.ok(track);
+  const edition = {
+    ...track,
+    album: 'Butterfly: 25th Anniversary Expanded Edition',
+    year: '2022',
+  };
+  assert.match(banner(edition), /Butterfly · 2022/);
+  assert.match(profile(edition), /25th Anniversary Expanded Edition/);
   assert.equal(banner(later), banner(track));
   assert.equal(profile(later), profile(track));
   assert.match(banner(track), /A &amp; &lt;B&gt;/);

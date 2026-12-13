@@ -71,12 +71,29 @@ export type Track = {
 export function albumLabel(t: Track) {
   return [t.album, t.year].filter(Boolean).join(' · ');
 }
+function displayAlbum(t: Track) {
+  const full = albumLabel(t);
+  if (!t.album) return full;
+  const units = (text: string) =>
+    Array.from(text).reduce((n, c) => n + (c.codePointAt(0)! > 255 ? 2 : 1), 0);
+  if (units(full) <= 31) return full;
+  const short = t.album.split(/: | \(| \[| - /)[0].trim();
+  let name = '';
+  for (const c of short) {
+    if (units(name + c) > (t.year ? 22 : 29)) {
+      name += '…';
+      break;
+    }
+    name += c;
+  }
+  return [name, t.year].filter(Boolean).join(' · ');
+}
 function clock(ms: number) {
   const seconds = Math.floor(ms / 1000);
   return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
 }
 export function banner(track?: Track) {
-  const detail = track ? albumLabel(track) : '';
+  const detail = track ? displayAlbum(track) : '';
   const title = track?.title ?? 'still becoming.';
   const artist = track?.artist ?? 'fabric0de';
   const status = !track
