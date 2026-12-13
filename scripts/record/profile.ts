@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { albumLabel, type Track } from './art.js';
 type Song = {
   type?: string;
@@ -99,7 +100,8 @@ export async function thumbnail(url?: string, request = fetch) {
   return bytes;
 }
 
-export function profile(t?: Track) {
+export function profile(t?: Track, svg = '') {
+  const version = createHash('sha256').update(svg).digest('hex').slice(0, 16);
   const alt = t
     ? [
         t.playing ? 'Now playing on Spotify' : 'Last played on Spotify',
@@ -111,6 +113,6 @@ export function profile(t?: Track) {
         .join(' · ')
         .replace(/[^\p{L}\p{N} .,–—-]/gu, (c) => '&#' + c.codePointAt(0) + ';')
     : 'still becoming. — fabric0de';
-  const player = `<img width="100%" src="./assets/album.svg" alt="JungHyeon · Software Engineer · ${alt}">`;
+  const player = `<img width="100%" src="./assets/album.svg?v=${version}" alt="JungHyeon · Software Engineer · ${alt}">`;
   return `<p>${t ? `<a href="https://open.spotify.com/track/${t.id}">${player}</a>` : player}</p>\n`;
 }

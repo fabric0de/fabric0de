@@ -31,5 +31,6 @@ async function spotify() {
 }
 const track = await spotify();
 const artwork = await thumbnail(track?.image);
-writeFileSync('assets/album.svg', banner(track, artwork));
-writeFileSync('README.md', profile(track));
+const svg = banner(track, artwork);
+writeFileSync('assets/album.svg', svg);
+writeFileSync('README.md', profile(track, svg));
