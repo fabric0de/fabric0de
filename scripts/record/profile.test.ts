@@ -69,7 +69,7 @@ test('empty history uses the standby cassette and API errors stop publication', 
     'fake',
     async () => new Response(null, { status: 204 })
   );
-  assert.match(profile(empty), /album.svg/);
+  assert.match(profile(empty), /cassette\//);
   assert.match(banner(empty), /STANDBY/);
   assert.doesNotMatch(profile(empty), /Spotify|repos|records|BIT|mailto:/i);
   await assert.rejects(
@@ -132,9 +132,7 @@ test('only a bounded Spotify JPEG can be included in the cassette', async () => 
 
 test('cassette URL changes only when the rendered image changes', () => {
   const url = (svg: string) =>
-    profile(undefined, svg).match(
-      /raw\.githubusercontent\.com\/fabric0de\/fabric0de\/main\/assets\/album\.svg\?v=[a-f0-9]{16}/
-    )?.[0];
+    profile(undefined, svg).match(/assets\/cassette\/[a-f0-9]{16}\.svg/)?.[0];
   assert.ok(url('a'));
   assert.equal(url('a'), url('a'));
   assert.notEqual(url('a'), url('b'));

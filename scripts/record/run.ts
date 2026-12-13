@@ -1,6 +1,12 @@
-import { writeFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { banner } from './art.js';
-import { profile, playback, thumbnail } from './profile.js';
+import { profile, playback, thumbnail, cassettePath } from './profile.js';
 
 async function spotify() {
   const {
@@ -32,5 +38,23 @@ async function spotify() {
 const track = await spotify();
 const artwork = await thumbnail(track?.image);
 const svg = banner(track, artwork);
-writeFileSync('assets/album.svg', svg);
+// Retain the previous image for readers with a cached README.
+const previous = readFileSync('README.md', 'utf8').match(
+  /assets\/cassette\/[a-f0-9]{16}\.svg/
+)?.[0];
+const current = cassettePath(svg);
+mkdirSync('assets/cassette', { recursive: true });
+writeFileSync(current, svg);
 writeFileSync('README.md', profile(track, svg));
+
+if (current !== previous) {
+  for (const name of readdirSync('assets/cassette')) {
+    const path = 'assets/cassette/' + name;
+    if (
+      /^[a-f0-9]{16}\.svg$/.test(name) &&
+      path !== current &&
+      path !== previous
+    )
+      unlinkSync(path);
+  }
+}

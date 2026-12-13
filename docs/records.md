@@ -1,6 +1,6 @@
 # fabric0de records
 
-Run `npm ci` and `npm run album` with Node 22. The generator owns README.md and assets/album.svg. Without credentials it renders the standby cassette.
+Run `npm ci` and `npm run album` with Node 22. The generator owns README.md and the current and preceding SVG in assets/cassette. Without credentials it renders the standby cassette.
 
 The workflow checks playback every five minutes. Playback position and listening timestamps are omitted so progress alone never creates a commit. The cassette links to the track. Album and year appear in the alternative text when available. GitHub scheduling and image caching may delay updates. Paused or absent playback falls back to the last track. API errors preserve the previous card. The SVG embeds an unmodified Spotify JPEG from the album image list. Missing artwork uses a built-in symbol. Both reels turn during playback unless reduced motion is enabled.
 

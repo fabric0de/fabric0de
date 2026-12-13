@@ -100,8 +100,12 @@ export async function thumbnail(url?: string, request = fetch) {
   return bytes;
 }
 
-export function profile(t?: Track, svg = '') {
+export function cassettePath(svg: string) {
   const version = createHash('sha256').update(svg).digest('hex').slice(0, 16);
+  return `assets/cassette/${version}.svg`;
+}
+
+export function profile(t?: Track, svg = '') {
   const alt = t
     ? [
         t.playing ? 'Now playing on Spotify' : 'Last played on Spotify',
@@ -113,6 +117,6 @@ export function profile(t?: Track, svg = '') {
         .join(' · ')
         .replace(/[^\p{L}\p{N} .,–—-]/gu, (c) => '&#' + c.codePointAt(0) + ';')
     : 'still becoming. — fabric0de';
-  const player = `<img width="100%" src="https://raw.githubusercontent.com/fabric0de/fabric0de/main/assets/album.svg?v=${version}" alt="JungHyeon · Software Engineer · ${alt}">`;
+  const player = `<img width="100%" src="./${cassettePath(svg)}" alt="JungHyeon · Software Engineer · ${alt}">`;
   return `<p>${t ? `<a href="https://open.spotify.com/track/${t.id}">${player}</a>` : player}</p>\n`;
 }
