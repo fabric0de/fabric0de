@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" font-family="Arial,Helvetica,sans-serif">
-<title>SIDE A — still becoming. · fabric0de</title>
+<title>LAST PLAYED — Honey · Mariah Carey</title>
 <style>
 @keyframes spin {to {transform:rotate(360deg)}}
 
@@ -55,13 +55,13 @@
 <circle r="48" fill="#ff5125"/><path d="M-42 0a42 42 0 0 1 84 0Z" fill="#f5f3eb"/>
 <circle r="6" fill="#151514"/></g></g>
 
-<text x="164" y="56" font-size="18" fill="#151514" font-family="monospace" letter-spacing="2">SIDE A</text>
-<text x="561" y="56" font-size="16" fill="#151514" text-anchor="end">33⅓ RPM</text>
-<text x="164" y="131" font-size="42" fill="#151514" font-weight="bold">still becoming.</text>
-<text x="164" y="170" font-size="26" fill="#151514" font-weight="bold">fabric0de</text>
+<text x="164" y="56" font-size="18" fill="#151514" font-family="monospace" letter-spacing="2">LAST PLAYED</text>
+<text x="561" y="56" font-size="16" fill="#151514" text-anchor="end">Spotify</text>
+<text x="164" y="131" font-size="51" fill="#151514" font-weight="bold">Honey</text>
+<text x="164" y="170" font-size="26" fill="#151514" font-weight="bold">Mariah Carey</text>
 <path d="M164 219H562" stroke="#ccc9c1" stroke-width="4"/>
 <path d="M164 219H562" stroke="#ff5125" stroke-width="4"/>
 
-<text x="164" y="255" font-size="16" fill="#151514" font-family="monospace">STEREO</text>
-<text x="562" y="255" font-size="16" fill="#151514" text-anchor="end" font-family="monospace">F — 01</text>
+<text x="164" y="255" font-size="16" fill="#151514" font-family="monospace">12-13 18:51 KST</text>
+<text x="562" y="255" font-size="16" fill="#151514" text-anchor="end" font-family="monospace">5:00</text>
 </svg>
