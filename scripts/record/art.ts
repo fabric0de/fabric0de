@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer';
 const repeat = (n: number, draw: (i: number) => string) =>
   Array.from({ length: n }, (_, i) => draw(i)).join('\n');
 function xml(value: string) {
@@ -71,6 +72,7 @@ export function banner(track?: Track, artwork?: Uint8Array) {
     : `<g transform="translate(74 270)"><rect width="92" height="92" rx="4" fill="#351e82"/><circle cx="46" cy="46" r="32" fill="#b6a0f7"/><circle cx="46" cy="46" r="18" fill="#221f31"/><circle cx="46" cy="46" r="5" fill="#eee9fc"/></g>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 468" width="900" height="468" font-family="Helvetica,Arial,sans-serif">
 <title>JungHyeon · Software Engineer — ${status} · ${xml(title)} · ${xml(artist)}</title>
+<desc>${track ? xml(albumLabel(track)) : 'still becoming.'}</desc>
 ${motion}
 <rect width="900" height="468" rx="25" fill="#23212d"/>
 <rect x="9" y="9" width="882" height="450" rx="19" fill="none" stroke="#5a5667" stroke-width="2"/>

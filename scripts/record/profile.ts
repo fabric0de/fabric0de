@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto';
-import { albumLabel, type Track } from './art.js';
+import { Buffer } from 'node:buffer';
+import type { Track } from './art.js';
 type Song = {
   type?: string;
   id: string;
@@ -37,6 +37,7 @@ export async function playback(
     const response = await request(
       'https://api.spotify.com/v1/me/player/' + path,
       {
+        redirect: 'manual',
         headers: { Authorization: 'Bearer ' + token },
         signal: AbortSignal.timeout(10000),
       }
@@ -78,7 +79,7 @@ const allowed = (url: string) =>
 export async function thumbnail(url?: string, request = fetch) {
   if (!url || !allowed(url)) return;
   const response = await request(url, {
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(10000),
   });
   if (
@@ -98,25 +99,4 @@ export async function thumbnail(url?: string, request = fetch) {
   if (bytes[0] !== 255 || bytes[1] !== 216 || bytes[2] !== 255)
     throw Error('Invalid Spotify cover');
   return bytes;
-}
-
-export function cassettePath(svg: string) {
-  const version = createHash('sha256').update(svg).digest('hex').slice(0, 16);
-  return `assets/cassette/${version}.svg`;
-}
-
-export function profile(t?: Track, svg = '') {
-  const alt = t
-    ? [
-        t.playing ? 'Now playing on Spotify' : 'Last played on Spotify',
-        t.title,
-        t.artist,
-        albumLabel(t),
-      ]
-        .filter(Boolean)
-        .join(' · ')
-        .replace(/[^\p{L}\p{N} .,–—-]/gu, (c) => '&#' + c.codePointAt(0) + ';')
-    : 'still becoming. — fabric0de';
-  const player = `<img width="100%" src="./${cassettePath(svg)}" alt="JungHyeon · Software Engineer · ${alt}">`;
-  return `<p>${t ? `<a href="https://open.spotify.com/track/${t.id}">${player}</a>` : player}</p>\n`;
 }

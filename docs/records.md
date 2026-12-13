@@ -1,14 +1,18 @@
-# fabric0de records
+# fabric0de.fm
 
-Run `npm ci` and `npm run album` with Node 22. The generator owns README.md and the current and preceding SVG in assets/cassette. Without credentials it renders the standby cassette.
+The profile embeds a fixed Worker URL. A request to `/cassette.svg` renders the current track or the most recent song. `/play` redirects to the Spotify track known to the serving edge. The two can temporarily differ due to GitHub image caching, different Cloudflare locations or a change of song.
 
-The workflow checks playback every five minutes. Playback position and listening timestamps are omitted so progress alone never creates a commit. The cassette links to the track. Album and year appear in the alternative text when available. GitHub scheduling and image caching may delay updates. Paused or absent playback falls back to the last track. API errors preserve the previous card. The SVG embeds an unmodified Spotify JPEG from the album image list. Missing artwork uses a built-in symbol. Both reels turn during playback unless reduced motion is enabled.
+The Worker shares a 60-second cache entry between the two routes per Cloudflare location. Access tokens stay in isolate memory until shortly before expiration. Spotify errors produce a standby cassette with a short retry delay. An unavailable cover uses a built-in symbol. The cassette turns its reels only while playing and respects reduced motion.
 
-## Optional Spotify connection
+There is no scheduled profile commit. Track data and artwork are public in the image, and earlier snapshots remain in Git history. Neither route accepts credentials or a user-supplied redirect destination.
 
-On macOS with GitHub CLI signed in, [create a Spotify app](https://developer.spotify.com/dashboard) using a Premium account. Register `http://127.0.0.1:3000/callback` exactly. Run `npm run spotify:connect`, confirm storage with `y`, enter the app’s Client ID and Client Secret, and approve `user-read-currently-playing` and `user-read-recently-played` in the browser. This saves or replaces SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET and SPOTIFY_REFRESH_TOKEN in fabric0de/fabric0de Actions secrets.
+## Deployment
 
-Each changed snapshot leaves track details, embedded artwork and commit time in public Git history. Removing secrets stops future publication but does not erase history. Repeat authorization after six months.
+Use Node 24.24, npm and Cloudflare CLI (`cf` 1.1.0). Sign in to the intended Workers account with `cf auth login`. Run `npm ci`, `npm run type-check`, `npm test` and `npm run worker:build`. The build produces a self-contained Cloudflare Build Output v1 bundle. Check it with `cf deploy --prebuilt --dry-run` and deploy code changes with `cf deploy --prebuilt --no-provision`.
+
+## Spotify authorization
+
+On macOS, [create a Spotify app](https://developer.spotify.com/dashboard) and register `http://127.0.0.1:3000/callback`. Run `npm run spotify:connect`, confirm with `y`, enter the app’s Client ID and Client Secret, and approve `user-read-currently-playing` and `user-read-recently-played`. This command builds and deploys fabric0de-fm with three encrypted Worker secrets, SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET and SPOTIFY_REFRESH_TOKEN. A local file restricted to the owner is removed after the upload. Repeat the process when the grant expires or is revoked.
 
 ## Archive
 

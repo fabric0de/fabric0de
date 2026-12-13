@@ -3,7 +3,16 @@ import { randomBytes } from 'node:crypto';
 import { createServer } from 'node:http';
 import { createInterface } from 'node:readline/promises';
 
-const repo = 'fabric0de/fabric0de';
+import {
+  mkdtempSync,
+  writeFileSync,
+  unlinkSync,
+  rmdirSync,
+  existsSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const worker = 'fabric0de-fm';
 const redirect_uri = 'http://127.0.0.1:3000/callback';
 const scopes = ['user-read-currently-playing', 'user-read-recently-played'];
 const state = randomBytes(32).toString('hex');
@@ -74,8 +83,8 @@ async function connect() {
   });
   try {
     const answer = await prompt.question(
-      repo +
-        ' Actions 비밀값 3개를 저장하거나 덮어쓸까요? 프로필 갱신 시 곡명, 아티스트, 앨범 커버와 갱신 시각이 공개 기록에 남습니다. (y/N) '
+      worker +
+        ' Worker에 Spotify 인증 정보 3개를 저장하고 배포할까요? 현재 또는 마지막 곡과 커버가 공개됩니다. (y/N) '
     );
     if (!/^(y|yes)$/i.test(answer.trim())) {
       console.log('저장을 취소했습니다. 계정 연결을 시작하지 않았습니다.');
@@ -107,21 +116,40 @@ async function connect() {
     !scopes.every((scope) => token.scope?.split(' ').includes(scope))
   )
     throw Error('Missing scope');
-  for (const [name, input] of Object.entries({
-    SPOTIFY_CLIENT_ID: id,
-    SPOTIFY_CLIENT_SECRET: secret,
-    SPOTIFY_REFRESH_TOKEN: token.refresh_token,
-  })) {
-    execFileSync('gh', ['secret', 'set', name, '--repo', repo], {
-      input,
-      stdio: ['pipe', 'ignore', 'inherit'],
-    });
+  const dir = mkdtempSync(join(tmpdir(), 'cassette-'));
+  const file = join(dir, 'secrets.json');
+  try {
+    writeFileSync(
+      file,
+      JSON.stringify({
+        SPOTIFY_CLIENT_ID: id,
+        SPOTIFY_CLIENT_SECRET: secret,
+        SPOTIFY_REFRESH_TOKEN: token.refresh_token,
+      }),
+      { mode: 0o600, flag: 'wx' }
+    );
+    execFileSync(
+      'cf',
+      [
+        'deploy',
+        '--prebuilt',
+        '--worker',
+        worker,
+        '--no-provision',
+        '--secrets-file',
+        file,
+      ],
+      { stdio: ['ignore', 'ignore', 'pipe'] }
+    );
+  } finally {
+    if (existsSync(file)) unlinkSync(file);
+    rmdirSync(dir);
   }
-  console.log('저장 완료. 다음 프로필 갱신부터 적용됩니다.');
+  console.log('Cloudflare Workers Secrets 저장 및 배포 완료.');
 }
 connect().catch(() => {
   console.error(
-    '연결을 완료하지 못했습니다. 앱 설정과 포트 3000, GitHub CLI 권한을 확인하고 다시 실행하세요.'
+    '연결을 완료하지 못했습니다. 앱 설정, 포트 3000, cf 로그인 및 배포 권한을 확인하세요.'
   );
   process.exitCode = 1;
 });

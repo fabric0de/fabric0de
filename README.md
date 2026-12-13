@@ -1,1 +1,1 @@
-<p><a href="https://open.spotify.com/track/1Oi2zpmL81Q0yScF1zxaC0"><img width="100%" src="./assets/cassette/73411e31ae02adde.svg" alt="JungHyeon · Software Engineer · Now playing on Spotify &#183; Bills, Bills, Bills &#183; Destiny&#39;s Child &#183; The Writing&#39;s On The Wall &#183; 1999"></a></p>
+<p><a href="https://fabric0de-fm.junghyeonkim-dev.workers.dev/play"><img width="100%" src="https://fabric0de-fm.junghyeonkim-dev.workers.dev/cassette.svg" alt="JungHyeon · Software Engineer · Current or last played track on Spotify"></a></p>

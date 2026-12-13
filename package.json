@@ -14,14 +14,15 @@
     "format": "prettier --write \"scripts/**/*.{ts,js}\"",
     "format:check": "prettier --check \"scripts/**/*.{ts,js}\"",
     "type-check": "tsc --noEmit",
-    "album": "node --import tsx scripts/record/run.ts",
-    "spotify:connect": "node scripts/record/connect.mjs"
+    "spotify:connect": "npm run worker:build && node scripts/record/connect.mjs",
+    "worker:build": "node scripts/record/build.mjs"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",
+    "esbuild": "0.25.12",
     "prettier": "^3.6.2",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"
