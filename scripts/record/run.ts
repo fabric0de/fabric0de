@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs';
-import { banner, cover } from './art.js';
-import { profile, playback } from './profile.js';
+import { banner } from './art.js';
+import { profile, playback, thumbnail } from './profile.js';
 
 async function spotify() {
   const {
@@ -30,6 +30,6 @@ async function spotify() {
   return playback(token.access_token);
 }
 const track = await spotify();
-writeFileSync('assets/cover.svg', cover());
-writeFileSync('assets/album.svg', banner(track));
+const artwork = await thumbnail(track?.image);
+writeFileSync('assets/album.svg', banner(track, artwork));
 writeFileSync('README.md', profile(track));

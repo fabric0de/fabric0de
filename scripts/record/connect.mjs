@@ -75,7 +75,7 @@ async function connect() {
   try {
     const answer = await prompt.question(
       repo +
-        ' Actions 비밀값 3개를 저장하거나 덮어쓸까요? 프로필 갱신 시 곡명, 아티스트와 갱신 시각이 공개 기록에 남습니다. (y/N) '
+        ' Actions 비밀값 3개를 저장하거나 덮어쓸까요? 프로필 갱신 시 곡명, 아티스트, 앨범 커버와 갱신 시각이 공개 기록에 남습니다. (y/N) '
     );
     if (!/^(y|yes)$/i.test(answer.trim())) {
       console.log('저장을 취소했습니다. 계정 연결을 시작하지 않았습니다.');
