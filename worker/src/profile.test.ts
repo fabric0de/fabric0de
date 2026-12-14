@@ -1,5 +1,8 @@
 import { readFileSync } from 'node:fs';
-const readme = readFileSync('README.md', 'utf8');
+const readme = readFileSync(
+  new URL('../../README.md', import.meta.url),
+  'utf8'
+);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { playback, thumbnail } from './profile.js';

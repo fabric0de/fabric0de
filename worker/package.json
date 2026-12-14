@@ -4,13 +4,13 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
-    "test": "node --import tsx --test scripts/record/*.test.ts",
+    "test": "node --import tsx --test src/*.test.ts",
     "build": "tsc",
-    "format": "prettier --write \"scripts/**/*.{ts,mjs}\"",
-    "format:check": "prettier --check \"scripts/**/*.{ts,mjs}\"",
+    "format": "prettier --write \"{src,scripts}/**/*.{ts,mjs}\"",
+    "format:check": "prettier --check \"{src,scripts}/**/*.{ts,mjs}\"",
     "type-check": "tsc --noEmit",
-    "spotify:connect": "npm run worker:build && node scripts/record/connect.mjs",
-    "worker:build": "node scripts/record/build.mjs"
+    "spotify:connect": "npm run worker:build && node scripts/connect.mjs",
+    "worker:build": "node scripts/build.mjs"
   },
   "engines": {
     "node": ">=22"

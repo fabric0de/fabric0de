@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 const root = '.cloudflare/output/v1';
 const dir = root + '/workers/default';
 await build({
-  entryPoints: ['scripts/record/worker.ts'],
+  entryPoints: ['src/worker.ts'],
   bundle: true,
   platform: 'neutral',
   format: 'esm',

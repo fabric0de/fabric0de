@@ -14,7 +14,7 @@ The limits are shared across the account. Public reads still use Workers and KV 
 
 ## Deployment
 
-Use Node 24.24, npm and Cloudflare CLI (`cf` 1.1.0). Sign in to the intended Workers account with `cf auth login`. Run `npm ci`, `npm run type-check`, `npm test` and `npm run worker:build`. The build produces a self-contained Cloudflare Build Output v1 bundle. Check it with `cf deploy --prebuilt --dry-run` and deploy code changes with `cf deploy --prebuilt --no-provision`.
+Run all commands from the `worker/` directory (`cd worker` from the repository root). Use Node 24.24, npm and Cloudflare CLI (`cf` 1.1.0). Sign in to the intended Workers account with `cf auth login`. Run `npm ci`, `npm run type-check`, `npm test` and `npm run worker:build`. The build produces a self-contained Cloudflare Build Output v1 bundle. Check it with `cf deploy --prebuilt --dry-run` and deploy code changes with `cf deploy --prebuilt --no-provision`.
 
 ## Spotify authorization
 
