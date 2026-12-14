@@ -22,4 +22,4 @@ On macOS, [create a Spotify app](https://developer.spotify.com/dashboard) and re
 
 ## Archive
 
-[BIT’s final screen](./bit.md) · [Growth album](./creature-album.md) · [Journey](./journey-log.md) · [Original game](./game.md)
+[BIT](https://github.com/fabric0de/fabric0de/blob/e7ceee7ed99616eaa4648e35bba2adfadeeb9d37/docs/bit.md) · [Growth album](https://github.com/fabric0de/fabric0de/blob/e7ceee7ed99616eaa4648e35bba2adfadeeb9d37/docs/creature-album.md) · [Journey](https://github.com/fabric0de/fabric0de/blob/e7ceee7ed99616eaa4648e35bba2adfadeeb9d37/docs/journey-log.md) · [Game source](https://github.com/fabric0de/fabric0de/tree/e7ceee7ed99616eaa4648e35bba2adfadeeb9d37/scripts/game) · [Quiz archive](https://github.com/fabric0de/fabric0de/blob/e7ceee7ed99616eaa4648e35bba2adfadeeb9d37/docs/archive.md) · [Korean profile](https://github.com/fabric0de/fabric0de/blob/e7ceee7ed99616eaa4648e35bba2adfadeeb9d37/docs/profile-ko.md)

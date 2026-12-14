@@ -4,15 +4,10 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
-    "game:preview": "tsx ./scripts/game/run.ts",
-    "game:update": "tsx ./scripts/game/run.ts",
-    "game:simulate": "tsx ./scripts/game/simulate.ts",
-    "creature:grow": "tsx ./scripts/game/run.ts --images",
-    "test": "node --import tsx --test scripts/game/*.test.ts scripts/record/*.test.ts",
-    "test:game": "tsx --test ./scripts/game/*.test.ts",
+    "test": "node --import tsx --test scripts/record/*.test.ts",
     "build": "tsc",
-    "format": "prettier --write \"scripts/**/*.{ts,js}\"",
-    "format:check": "prettier --check \"scripts/**/*.{ts,js}\"",
+    "format": "prettier --write \"scripts/**/*.{ts,mjs}\"",
+    "format:check": "prettier --check \"scripts/**/*.{ts,mjs}\"",
     "type-check": "tsc --noEmit",
     "spotify:connect": "npm run worker:build && node scripts/record/connect.mjs",
     "worker:build": "node scripts/record/build.mjs"
@@ -26,9 +21,5 @@
     "prettier": "^3.6.2",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"
-  },
-  "dependencies": {
-    "dotenv": "^17.2.3",
-    "sharp": "^0.35.4"
   }
 }
