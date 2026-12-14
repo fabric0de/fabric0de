@@ -1,1 +1,1 @@
-<p><a href="https://fabric0de-fm.junghyeonkim-dev.workers.dev/play"><img width="100%" src="https://fabric0de-fm.junghyeonkim-dev.workers.dev/cassette.svg" alt="JungHyeon · Software Engineer · Current or last played track on Spotify"></a></p>
+<p><a href="https://music.sasoo.dev/fabric0de-fm/play"><img width="100%" src="https://music.sasoo.dev/fabric0de-fm/cassette.svg" alt="JungHyeon · Software Engineer · Current or last played track on Spotify"></a></p>

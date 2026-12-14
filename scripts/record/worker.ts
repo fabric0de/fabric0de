@@ -12,10 +12,17 @@ type EdgeCache = {
 };
 declare const caches: { default: EdgeCache };
 const fallback = 'https://open.spotify.com/';
+const base = 'https://music.sasoo.dev/fabric0de-fm';
 const delay = 60;
+const security = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'no-referrer',
+  'Content-Security-Policy':
+    "default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+};
 const headers = {
   'Content-Type': 'image/svg+xml; charset=utf-8',
-  'X-Content-Type-Options': 'nosniff',
+  ...security,
   'Cache-Control': 'public, max-age=60, must-revalidate',
 };
 
@@ -24,6 +31,46 @@ export function player() {
   let token: string | undefined;
   let expires = 0;
   let retryAt = 0;
+  // Share only the public, fully rendered data, never a response stream.
+  let pending: Promise<{ svg: string; id: string } | undefined> | undefined;
+  async function refresh(
+    env: Secrets,
+    request: typeof fetch,
+    cache: EdgeCache,
+    key: string
+  ) {
+    const spotify: typeof fetch = async (input, init) => {
+      const response = await request(input, init);
+      if (response.status === 429) {
+        const seconds = Number(response.headers.get('Retry-After'));
+        if (Number.isFinite(seconds) && seconds > 0)
+          retryAt = Date.now() + seconds * 1000;
+      }
+      if (response.status === 401) token = undefined;
+      return response;
+    };
+    try {
+      const track = await playback(await access(env, spotify), spotify);
+      const art = await thumbnail(track?.image, request).catch(() => undefined);
+      const result = { svg: banner(track, art), id: track?.id || '' };
+      await cache
+        .put(
+          key,
+          new Response(result.svg, {
+            headers: { ...headers, 'X-Track': result.id },
+          })
+        )
+        .catch(() => {
+          console.warn(JSON.stringify({ event: 'cache_write_failed' }));
+          retryAt = Date.now() + delay * 1000;
+        });
+      return result;
+    } catch {
+      retryAt = Math.max(retryAt, Date.now() + delay * 1000);
+      console.warn(JSON.stringify({ event: 'spotify_unavailable' }));
+      return undefined;
+    }
+  }
   async function access(env: Secrets, request: typeof fetch) {
     if (token && Date.now() < expires) return token;
     const {
@@ -58,7 +105,13 @@ export function player() {
     cache: EdgeCache,
     request = fetch
   ): Promise<Response> => {
-    const { origin, pathname } = new URL(req.url);
+    const url = new URL(req.url);
+    const pathname =
+      url.href === base + '/play'
+        ? '/play'
+        : url.href === base + '/cassette.svg'
+          ? '/cassette.svg'
+          : '';
     if (pathname != '/cassette.svg' && pathname != '/play')
       return new Response('Not found', { status: 404 });
     if (!['GET', 'HEAD'].includes(req.method))
@@ -66,30 +119,22 @@ export function player() {
         status: 405,
         headers: { Allow: 'GET, HEAD' },
       });
-    const key = origin + '/cassette-v1';
+    const key = base + '/cassette-v2';
     const redirect = pathname === '/play';
-    let card = await cache.match(key).catch(() => undefined);
+    const card = await cache.match(key).catch(() => undefined);
+    let fresh;
     if (!card && Date.now() >= retryAt) {
-      try {
-        const track = await playback(await access(env, request), request);
-        const art = await thumbnail(track?.image, request).catch(
-          () => undefined
-        );
-        card = new Response(banner(track, art), {
-          headers: { ...headers, 'X-Track': track?.id || '' },
-        });
-        await cache.put(key, card.clone()).catch(() => {});
-      } catch {
-        token = undefined;
-        retryAt = Date.now() + delay * 1000;
-        console.warn(JSON.stringify({ event: 'spotify_unavailable' }));
-      }
+      pending ??= refresh(env, request, cache, key).finally(() => {
+        pending = undefined;
+      });
+      fresh = await pending;
     }
-    const id = card?.headers.get('X-Track');
+    const id = card?.headers.get('X-Track') ?? fresh?.id;
     if (redirect) {
       return new Response(null, {
         status: 302,
         headers: {
+          ...security,
           Location:
             id && /^[a-z0-9]+$/i.test(id) ? fallback + 'track/' + id : fallback,
           'Cache-Control': 'no-store',
@@ -97,8 +142,11 @@ export function player() {
       });
     }
     return new Response(
-      req.method === 'HEAD' ? null : (card?.body ?? banner()),
-      { headers: card ? headers : { ...headers, 'Cache-Control': 'no-store' } }
+      req.method === 'HEAD' ? null : (card?.body ?? fresh?.svg ?? banner()),
+      {
+        headers:
+          card || fresh ? headers : { ...headers, 'Cache-Control': 'no-store' },
+      }
     );
   };
 }

@@ -127,7 +127,7 @@ test('only a bounded Spotify JPEG can be included in the cassette', async () => 
 });
 
 test('the README uses fixed Worker URLs with no song history', () => {
-  const base = 'https://fabric0de-fm.junghyeonkim-dev.workers.dev';
+  const base = 'https://music.sasoo.dev/fabric0de-fm';
   assert.ok(readme.includes('href="' + base + '/play"'));
   assert.ok(readme.includes('src="' + base + '/cassette.svg"'));
   assert.doesNotMatch(readme, /assets\/cassette|open\.spotify|SPOTIFY_/);

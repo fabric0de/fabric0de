@@ -18,7 +18,7 @@ function edge() {
   };
 }
 const req = (path: string, method = 'GET') =>
-  new Request('https://example.org/' + path, { method });
+  new Request('https://music.sasoo.dev/fabric0de-fm/' + path, { method });
 test('a single cached cassette serves both endpoints and reuses the access token', async () => {
   const serve = player(),
     cache = edge();
@@ -45,27 +45,28 @@ test('a single cached cassette serves both endpoints and reuses the access token
       },
     });
   };
-  const card = await serve(req('cassette.svg'), env, cache, api);
+  const [card, ...others] = await Promise.all(
+    Array.from({ length: 5 }, () => serve(req('cassette.svg'), env, cache, api))
+  );
+  assert.ok(others.every((c) => c.status === 200));
+  assert.match(
+    card.headers.get('content-security-policy')!,
+    /default-src 'none'/
+  );
+  for (const c of others) assert.match(await c.text(), /NOW PLAYING/);
   assert.match(card.headers.get('cache-control')!, /max-age=60/);
   assert.equal(card.headers.get('X-Track'), null);
   const svg = await card.text();
   assert.match(svg, /NOW PLAYING/);
   assert.doesNotMatch(svg, /fake(access|refresh|secret)/);
-  const link = await serve(
-    req('play?url=https://example.com'),
-    env,
-    cache,
-    api
-  );
+  const link = await serve(req('play'), env, cache, api);
   assert.equal(link.status, 302);
   assert.equal(
     link.headers.get('location'),
     'https://open.spotify.com/track/abc123'
   );
   assert.equal(
-    await (
-      await serve(req('cassette.svg?x=1', 'HEAD'), env, cache, api)
-    ).text(),
+    await (await serve(req('cassette.svg', 'HEAD'), env, cache, api)).text(),
     ''
   );
   assert.equal(lookups, 1);
@@ -84,6 +85,12 @@ test('unknown paths and invalid methods never call Spotify, failures back off', 
   };
   assert.equal((await serve(req(''), env, cache, api)).status, 404);
   assert.equal((await serve(req('play', 'POST'), env, cache, api)).status, 405);
+  for (const r of [
+    req('play?url=other'),
+    req('cassette.svg?x=1'),
+    new Request('https://example.org/fabric0de-fm/play'),
+  ])
+    assert.equal((await serve(r, env, cache, api)).status, 404);
   assert.equal(calls, 0);
   const card = await serve(req('cassette.svg'), env, cache, api);
   assert.equal(card.headers.get('cache-control'), 'no-store');
@@ -93,4 +100,26 @@ test('unknown paths and invalid methods never call Spotify, failures back off', 
     'https://open.spotify.com/'
   );
   assert.equal(calls, 1);
+});
+
+test('Spotify Retry-After extends cooldown beyond a minute', async (t) => {
+  let now = 100000;
+  t.mock.method(Date, 'now', () => now);
+  const serve = player(),
+    cache = edge();
+  let calls = 0;
+  const api: typeof fetch = async () => {
+    calls++;
+    return new Response(null, {
+      status: 429,
+      headers: { 'Retry-After': '180' },
+    });
+  };
+  await serve(req('play'), env, cache, api);
+  now += 61000;
+  await serve(req('cassette.svg'), env, cache, api);
+  assert.equal(calls, 1);
+  now += 120000;
+  await serve(req('play'), env, cache, api);
+  assert.equal(calls, 2);
 });

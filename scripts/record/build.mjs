@@ -21,7 +21,8 @@ writeFileSync(
     name: 'fabric0de-fm',
     compatibilityDate: '2026-12-13',
     compatibilityFlags: ['nodejs_compat'],
-    workersDev: true,
+    workersDev: false,
+    previewUrls: false,
     observability: {
       enabled: true,
       redactQueryString: true,
