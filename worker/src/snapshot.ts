@@ -1,12 +1,17 @@
-import { banner } from './art.js';
+import { banner, type Track } from './art.js';
 export type Snapshot = {
   svg: string;
   id: string;
   updated: number;
   retryAt?: number;
+  track?: Track | null;
+  writeClock?: number;
 };
 export type Store = {
-  get(key: string, type: 'json'): Promise<Snapshot | null>;
+  get(
+    key: string,
+    options: { type: 'json'; cacheTtl: number }
+  ): Promise<Snapshot | null>;
   put(key: string, value: string): Promise<void>;
 };
 const fallback = 'https://open.spotify.com/';
@@ -21,7 +26,7 @@ const security = {
 const headers = {
   'Content-Type': 'image/svg+xml; charset=utf-8',
   ...security,
-  'Cache-Control': 'public, max-age=60, must-revalidate',
+  'Cache-Control': 'public, max-age=30, must-revalidate',
 };
 
 export async function serve(
@@ -33,7 +38,9 @@ export async function serve(
     return new Response('Not found', { status: 404 });
   if (!['GET', 'HEAD'].includes(req.method))
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
-  const data = await store.get('current', 'json').catch(() => null);
+  const data = await store
+    .get('current', { type: 'json', cacheTtl: 30 })
+    .catch(() => null);
   const card =
     data &&
     Date.now() - data.updated < 30 * 60 * 1000 &&

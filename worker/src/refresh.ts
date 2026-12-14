@@ -1,12 +1,18 @@
 import { Buffer } from 'node:buffer';
 import { banner } from './art.js';
 import { playback, thumbnail } from './profile.js';
+import type { Snapshot, Store } from './snapshot.js';
+
+const heartbeat = 10 * 60_000;
+// One credit per 100 seconds (864/day), plus 20 burst credits.
+// Store this clock with the SVG so skipped writes cost nothing.
+const interval = 100_000;
+const burst = 20;
 
 type Secrets = Record<
   'SPOTIFY_CLIENT_ID' | 'SPOTIFY_CLIENT_SECRET' | 'SPOTIFY_REFRESH_TOKEN',
   string
 >;
-import type { Snapshot, Store } from './snapshot.js';
 export type Env = Secrets & { MUSIC: Store };
 export function scheduler() {
   let token: string | undefined;
@@ -41,8 +47,18 @@ export function scheduler() {
   }
 
   return async (env: Env, request = fetch) => {
-    const previous = await env.MUSIC.get('current', 'json');
-    if (previous?.retryAt && Date.now() < previous.retryAt) return;
+    const previous = await env.MUSIC.get('current', {
+      type: 'json',
+      cacheTtl: 30,
+    });
+    const now = Date.now();
+    if (previous?.retryAt && now < previous.retryAt) return;
+    const writeClock = Math.max(previous?.writeClock ?? 0, now) + interval;
+    const canWrite = writeClock <= now + burst * interval;
+    // Reserve one extra write for rate-limit instructions. Repay it before
+    // making another API call if Spotify has exhausted that reserve.
+    if (!canWrite && previous?.retryAt) return;
+    const recent = previous && now - previous.updated < heartbeat;
     let retryAt = 0;
     const spotify: typeof fetch = async (input, init) => {
       const response = await request(input, init);
@@ -56,20 +72,47 @@ export function scheduler() {
     };
     let next: Snapshot;
     try {
-      const track = await playback(await access(env, spotify), spotify);
-      const art = await thumbnail(track?.image, request).catch(() => undefined);
+      const track = await playback(
+        await access(env, spotify),
+        spotify,
+        recent ? previous.track : undefined
+      );
+      if (!canWrite) return;
+      // Reuse the JPEG already embedded in the snapshot, even across cold starts.
+      const embedded =
+        track?.image && previous?.track?.image === track.image
+          ? previous.svg.match(
+              /href="data:image\/jpeg;base64,([a-zA-Z0-9+/=]+)"/
+            )?.[1]
+          : undefined;
+      const art = embedded
+        ? Buffer.from(embedded, 'base64')
+        : await thumbnail(track?.image, request).catch(() => undefined);
       next = {
         svg: banner(track, art),
         id: track?.id || '',
-        updated: Date.now(),
+        updated: now,
+        track: track ?? null,
+        writeClock,
       };
     } catch {
       if (retryAt) {
         const last = previous ?? { svg: banner(), id: '', updated: 0 };
-        await env.MUSIC.put('current', JSON.stringify({ ...last, retryAt }));
+        await env.MUSIC.put(
+          'current',
+          JSON.stringify({ ...last, retryAt, writeClock })
+        );
       }
       throw new Error('Spotify update unavailable');
     }
+    if (
+      recent &&
+      previous.track !== undefined &&
+      previous.id === next.id &&
+      previous.svg === next.svg &&
+      previous.track?.image === next.track?.image
+    )
+      return;
     await env.MUSIC.put('current', JSON.stringify(next));
   };
 }

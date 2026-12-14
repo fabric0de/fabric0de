@@ -31,7 +31,8 @@ function valid(t?: Song): t is Song {
 }
 export async function playback(
   token: string,
-  request = fetch
+  request = fetch,
+  cachedLast?: Track | null
 ): Promise<Track | undefined> {
   async function get(path: string): Promise<Playback> {
     const response = await request(
@@ -49,6 +50,9 @@ export async function playback(
   }
   const current = await get('currently-playing');
   const playing = current.is_playing === true && valid(current.item);
+  // null is a confirmed empty history, undefined means query Spotify.
+  if (!playing && cachedLast !== undefined && !cachedLast?.playing)
+    return cachedLast ?? undefined;
   const last = playing
     ? undefined
     : (await get('recently-played?limit=1')).items?.[0];

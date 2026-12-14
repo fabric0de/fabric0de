@@ -66,7 +66,7 @@ test('only scheduled refresh calls Spotify. Public reads use the same snapshot',
       /default-src 'none'/
     );
     assert.equal(card.headers.get('X-Track'), null);
-    assert.match(card.headers.get('cache-control')!, /max-age=60/);
+    assert.match(card.headers.get('cache-control')!, /max-age=30/);
     const svg = await card.text();
     assert.match(svg, /NOW PLAYING/);
     assert.doesNotMatch(svg, /fake(access|refresh|secret)/);
@@ -80,7 +80,7 @@ test('only scheduled refresh calls Spotify. Public reads use the same snapshot',
   assert.equal(await (await read('cassette.svg', 'HEAD')).text(), '');
   assert.deepEqual([auth, songs, counts()[1]], [1, 1, 1]);
   await worker.scheduled({}, env);
-  assert.deepEqual([auth, songs, counts()[1]], [1, 2, 2]);
+  assert.deepEqual([auth, songs, counts()[1]], [1, 2, 1]);
 });
 test('unrecognized requests cannot read KV or trigger a refresh', async () => {
   const { read, counts, env } = setup();
@@ -139,4 +139,99 @@ test('KV outages degrade to standby without accessing Spotify', async () => {
     (await read('play')).headers.get('location'),
     'https://open.spotify.com/'
   );
+});
+
+function spotifyMock() {
+  const stats = { current: 0, history: 0, images: 0 };
+  const state = { id: 'id1', playing: true, album: 'abc' };
+  const api: typeof fetch = async (input) => {
+    const url = String(input);
+    if (url.includes('/api/token'))
+      return Response.json({ access_token: 'fakeaccess', expires_in: 3600 });
+    if (url.startsWith('https://i.scdn.co/')) {
+      stats.images++;
+      return new Response(new Uint8Array([255, 216, 255, 217]), {
+        headers: { 'Content-Type': 'image/jpeg' },
+      });
+    }
+    const track = {
+      id: state.id,
+      name: state.id,
+      artists: [{ name: 'artist' }],
+      duration_ms: 160000,
+      album: { images: [{ url: 'https://i.scdn.co/image/' + state.album }] },
+    };
+    if (url.includes('currently-playing')) {
+      stats.current++;
+      return state.playing
+        ? Response.json({ is_playing: true, item: track })
+        : new Response(null, { status: 204 });
+    }
+    assert.match(url, /recently-played/);
+    stats.history++;
+    return Response.json({ items: [{ track }] });
+  };
+  return { stats, state, api };
+}
+test('one-minute polling detects transitions and reuses covers across cold starts', async (t) => {
+  const { env, read, counts } = setup();
+  const { stats, state, api } = spotifyMock();
+  let now = 10_000_000;
+  t.mock.method(Date, 'now', () => now);
+  const tick = async () => {
+    await scheduler()(env, api);
+    now += 60_000;
+  };
+  await tick();
+  await tick();
+  assert.equal(counts()[1], 1);
+  state.id = 'id2';
+  await tick();
+  assert.match(await (await read()).text(), /id2/);
+  state.playing = false;
+  await tick();
+  assert.match(await (await read()).text(), /LAST PLAYED/);
+  assert.equal(counts()[1], 3);
+  for (let n = 0; n < 9; n++) await tick();
+  assert.equal(stats.history, 1);
+  assert.equal(counts()[1], 3);
+  await tick();
+  assert.equal(stats.history, 2);
+  assert.equal(counts()[1], 4);
+  assert.equal(stats.images, 1);
+  state.playing = true;
+  state.album = 'def';
+  await tick();
+  assert.equal(stats.images, 2);
+  assert.equal(stats.current, 15);
+  assert.match(await (await read()).text(), /NOW PLAYING/);
+});
+test('a full day of minute-by-minute changes stays below the KV write budget', async (t) => {
+  const { env, counts } = setup();
+  const { stats, state, api } = spotifyMock();
+  let now = 10_000_000;
+  t.mock.method(Date, 'now', () => now);
+  const refresh = scheduler();
+  for (let minute = 0; minute < 1440; minute++) {
+    state.id = 'id' + minute;
+    await refresh(env, api);
+    now += 60000;
+  }
+  assert.equal(stats.current, 1440);
+  assert.equal(counts()[1], 883);
+  assert.equal(stats.images, 1);
+});
+test('idle day still checks for playback every minute, with ten-minute heartbeats', async (t) => {
+  const { env, counts } = setup();
+  const { stats, state, api } = spotifyMock();
+  state.playing = false;
+  let now = 10_000_000;
+  t.mock.method(Date, 'now', () => now);
+  const refresh = scheduler();
+  for (let i = 0; i < 1440; i++) {
+    await refresh(env, api);
+    now += 60_000;
+  }
+  assert.deepEqual(stats, { current: 1440, history: 144, images: 1 });
+  assert.equal(counts()[1], 144);
 });
