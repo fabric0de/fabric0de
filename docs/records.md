@@ -1,16 +1,16 @@
 # fabric0de.fm
 
-The profile embeds public URLs on https://music.sasoo.dev. A request to `/fabric0de-fm/cassette.svg` renders the current track or the most recent song. `/fabric0de-fm/play` redirects to the Spotify track known to the serving edge. The two can temporarily differ due to GitHub image caching, different Cloudflare locations or a change of song.
+A Cloudflare Cron Trigger runs every two minutes. The scheduled handler alone uses the Spotify credentials to render the current or most recently played track. It overwrites one JSON snapshot in the fabric0de-fm-current KV namespace (binding `MUSIC`, key `current`). Normal operation uses 720 scheduled invocations and at most 720 writes per day. No listening history is committed.
 
-The Worker shares a 60-second cache entry between the two routes per Cloudflare location. Access tokens stay in isolate memory until shortly before expiration. Spotify errors produce a standby cassette with a short retry delay. An unavailable cover uses a built-in symbol. The cassette turns its reels only while playing and respects reduced motion.
+The public handler reads that snapshot once per accepted request. [Cassette](https://music.sasoo.dev/fabric0de-fm/cassette.svg) returns SVG and [Play](https://music.sasoo.dev/fabric0de-fm/play) redirects to Spotify. Both are public. The handler has no refresh route. Both handlers run in the same Worker. KV propagation and GitHub image caching can delay updates or temporarily show different songs.
 
-There is no scheduled profile commit. Track data and artwork are public in the image, and earlier snapshots remain in Git history. Neither route accepts credentials or a user-supplied redirect destination.
+On Spotify errors, the next scheduled run retries unless a longer Retry-After is in effect. After 30 minutes without a successful update, the image switches to standby and the link opens Spotify home. Missing or unreadable data also uses standby.
 
 ## Edge security
 
 The custom domain belongs to fabric0de-fm. Keep workers.dev and version URLs disabled. The zone WAF allows only HTTPS GET and HEAD on the two paths without query parameters for this hostname. The Free plan rate limit matches these exact paths across sasoo.dev, including other hosts. It blocks for 10 seconds after 30 requests per IP in 10 seconds per Cloudflare location. Keep those paths reserved. The custom domain and both rules are managed separately from code deployment.
 
-Spotify refreshes are coalesced within one isolate. A failed refresh backs off for at least 60 seconds and respects longer Spotify Retry-After values. This does not impose a global request ceiling. Public image URLs can be copied. Never add credentials to the README.
+The limits are shared across the account. Public reads still use Workers and KV quotas. Never add credentials to the README.
 
 ## Deployment
 

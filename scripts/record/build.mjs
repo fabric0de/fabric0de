@@ -23,6 +23,8 @@ writeFileSync(
     compatibilityFlags: ['nodejs_compat'],
     workersDev: false,
     previewUrls: false,
+    env: { MUSIC: { type: 'kv', id: '7b5ba54d06704afca4170d0b1845c5a9' } },
+    triggers: [{ type: 'scheduled', schedule: '*/2 * * * *' }],
     observability: {
       enabled: true,
       redactQueryString: true,
